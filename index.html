@@ -62,7 +62,7 @@
 </head>
 <body>
 <!--
-  RUANG TEDUH - purwarupa v0.1 (26 Des 2026)
+  RUANG TEDUH - purwarupa v0.2 (26 Des 2026): jawaban umum untuk subtopik yang belum terisi
   ===========================================================
   PENGATURAN: isi dua nilai di bawah setiap kali file ini diganti.
   - API_URL     : URL Web App Apps Script (berakhiran /exec).
@@ -344,12 +344,17 @@ function entriUntuk(topik, sub) {
   return (S.pustaka.entri || []).find(e => e.topik === topik && e.subtopik === sub &&
     (e.status === "terbit" || (TAMPILKAN_CONTOH && e.status === "contoh")) && (!remaja || e.sesuai_remaja === true)) || null;
 }
+function jawabanUmum() {
+  const u = S.pustaka.jawaban_umum;
+  if (!u || !(u.status === "terbit" || (TAMPILKAN_CONTOH && u.status === "contoh"))) return null;
+  return u;
+}
 function pilihTopik(i) {
   S.topik = S.pustaka.topik[i]; S.subtopik = null;
   [...$("pilihTopik").children].forEach((b, j) => b.classList.toggle("aktif", j === i));
   $("pilihSubtopik").innerHTML = S.topik.subtopik.map((s, j) => {
     const ada = entriUntuk(S.topik.nama, s);
-    return `<button class="chip ${ada ? "" : "kosong"}" data-j="${j}">${esc(s)}${ada ? "" : " (belum ada)"}</button>`;
+    return `<button class="chip ${ada ? "" : "kosong"}" data-j="${j}">${esc(s)}${ada ? "" : " (jawaban umum)"}</button>`;
   }).join("");
   $("blokSubtopik").classList.remove("tersembunyi");
   periksaCerita();
@@ -366,9 +371,11 @@ function lihatJawaban() {
   S.pemicu = "";
   if (S.topik.bantuan_dulu) { S.tingkat = "tinggi"; S.pemicu = "topik"; }
   else if (S.tingkat === "tinggi") S.pemicu = "kata";
-  S.entri = entriUntuk(S.topik.nama, S.subtopik);
+  const khusus = entriUntuk(S.topik.nama, S.subtopik);
+  S.umum = !khusus;
+  S.entri = khusus || jawabanUmum();
   S.sudahNilai = false; S.tandaTerkirim = {};
-  kirimRekap({ jenis: S.entri ? "jawaban" : "celah", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri ? S.entri.id : "",
+  kirimRekap({ jenis: S.umum ? "celah" : "jawaban", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri ? S.entri.id : "",
                sudut: sudutDipilih().join("+"), tingkat: S.tingkat, bantuan: S.tingkat === "tinggi" ? "ya" : "tidak", pemicu: S.pemicu });
   susunJawaban();
   tampil(S.tingkat === "tinggi" ? "layarBantuanDulu" : "layarJawaban");
@@ -385,11 +392,10 @@ function susunJawaban() {
   let h = `<div class="redup">${esc(S.topik.nama)} › ${esc(S.subtopik)}</div>`;
   if (!e) {
     h += `<h2>Pustaka untuk bagian ini belum tersedia</h2>
-      <p>Terima kasih sudah bercerita. Perasaanmu penting, walaupun kami belum punya bacaan khusus untuk masalah ini. Pilihanmu kami catat sebagai bahan menambah pustaka, tanpa isi ceritamu.</p>
-      <h3>Langkah kecil hari ini</h3><ul><li>Tarik napas pelan beberapa kali, lalu tulis satu hal yang paling membebanimu.</li><li>Ceritakan kepada satu orang yang kamu percaya.</li></ul>
-      <h3>Kapan perlu bantuan langsung</h3><p>Bila bebanmu terasa terlalu berat atau berlangsung lama, temui psikolog atau dokter di puskesmas atau rumah sakit. Bila kamu dalam bahaya, tekan tombol bantuan.</p>`;
+      <p>Terima kasih sudah bercerita. Perasaanmu penting. Bila bebanmu terasa terlalu berat, temui psikolog atau dokter di puskesmas atau rumah sakit, atau tekan tombol bantuan.</p>`;
     $("isiJawaban").innerHTML = h; return;
   }
+  if (S.umum && e.keterangan) h += `<div class="peringatan" style="background:var(--lembut);border-color:var(--garis)">${esc(e.keterangan)}</div>`;
   if (e.status !== "terbit") h += `<div class="label-contoh">${esc(e.label || "CONTOH - belum ditinjau ustaz/psikolog")}</div>`;
   if (S.tingkat === "sedang") h += `<div class="peringatan"><b>Kapan perlu bantuan langsung:</b> ${esc(e.rujukan)}</div>`;
   h += `<p>${esc(e.pengakuan)}</p>`;
@@ -398,6 +404,8 @@ function susunJawaban() {
   if (sudut.includes("sosbud") && e.sosbud) h += `<h3>Sosial budaya</h3>` + e.sosbud.isi.map(p => `<p>${esc(p)}</p>`).join("") + htmlSumber(e.sosbud.sumber);
   h += `<h3>Langkah kecil hari ini</h3><ul>${e.langkah.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
   if (S.tingkat !== "sedang") h += `<h3>Kapan perlu bantuan langsung</h3><p>${esc(e.rujukan)}</p>`;
+  if (S.konselor) h += `<p><b>Konselor ${esc(S.lembaga || "lembagamu")}:</b> ${esc(S.konselor)}</p>`;
+  h += `<button class="tombol kedua" onclick="document.getElementById('tombolBantuan').click()">Lihat nomor bantuan</button>`;
   $("isiJawaban").innerHTML = h;
   [...$("pilihNilai").children].forEach(b => b.classList.remove("aktif"));
   document.querySelectorAll("[data-tanda]").forEach(b => b.classList.remove("aktif"));
@@ -414,6 +422,7 @@ function teksBagikan() {
   }
   if (e) {
     if (e.status !== "terbit") garis.push("", `(${e.label || "CONTOH - belum ditinjau"})`);
+    if (S.umum && e.keterangan) garis.push("", e.keterangan);
     garis.push("", e.pengakuan);
     if (sudut.includes("islam") && e.islam) (e.islam.dalil || []).forEach(d => garis.push("", `“${d.terjemahan}” (${d.rujukan}${d.derajat ? ", " + d.derajat : ""})`));
     if (sudut.includes("psikologi") && e.psikologi) garis.push("", e.psikologi.isi[0]);
