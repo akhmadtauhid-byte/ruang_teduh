@@ -353,5 +353,61 @@
       ],
       "rujukan": "Bila rasa rendah diri membuatmu menarik diri dari orang lain, sulit sekolah atau bekerja, atau muncul pikiran menyakiti diri, temui psikolog atau tekan tombol bantuan."
     }
-  ]
+  ],
+  "jawaban_umum": {
+    "id": "umum-01",
+    "topik": "*",
+    "subtopik": "*",
+    "status": "contoh",
+    "label": "CONTOH - belum ditinjau ustaz/psikolog",
+    "sesuai_remaja": true,
+    "sesuai_remaja_catatan": "usulan tim, perlu ditetapkan psikolog anak",
+    "keterangan": "Jawaban khusus untuk bagian ini sedang disiapkan. Sementara itu, ini pegangan umum yang bisa kamu pakai sekarang.",
+    "pengakuan": "Terima kasih sudah mau bercerita. Apa pun yang sedang kamu hadapi, perasaanmu penting dan pantas didengar, dan kamu tidak harus menanggungnya sendirian.",
+    "psikologi": {
+      "isi": [
+        "Panduan WHO untuk menghadapi stres mengajarkan langkah sederhana saat perasaan sedang berat: sadari pikiran dan perasaan yang muncul, pelankan napas, rasakan tubuhmu, lalu arahkan perhatian ke sekitar. Langkah ini tidak menyelesaikan masalah, tapi membantu kamu lebih tenang untuk memikirkan langkah berikutnya.",
+        "Panduan yang sama mengajak tetap melakukan satu hal kecil yang sesuai dengan hal yang kamu pegang penting, walaupun keadaan belum berubah."
+      ],
+      "sumber": [
+        "World Health Organization (2020). Doing What Matters in Times of Stress: An Illustrated Guide. Halaman: [diisi saat tinjauan]"
+      ]
+    },
+    "islam": {
+      "isi": [
+        "Dalam Islam, setiap keadaan seorang mukmin bisa bernilai baik: bersyukur saat lapang dan bersabar saat sempit. Allah juga menjanjikan bahwa kesulitan tidak datang sendirian, ia selalu disertai kemudahan."
+      ],
+      "dalil": [
+        {
+          "jenis": "ayat",
+          "rujukan": "QS Al-Insyirah (94): 5-6",
+          "arab": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+          "terjemahan": "Karena sesungguhnya sesudah kesulitan itu ada kemudahan, sesungguhnya sesudah kesulitan itu ada kemudahan.",
+          "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+        },
+        {
+          "jenis": "hadis",
+          "rujukan": "HR Muslim no. 2999, dari Shuhaib",
+          "derajat": "sahih (Shahih Muslim)",
+          "terjemahan": "Sungguh menakjubkan urusan orang beriman, semua urusannya baik baginya. Bila mendapat kesenangan ia bersyukur, dan itu baik baginya. Bila ditimpa kesusahan ia bersabar, dan itu baik baginya.",
+          "catatan_sumber": "terjemahan bebas tim dari sunnah.com; perlu dicek ustaz"
+        }
+      ],
+      "sumber": []
+    },
+    "sosbud": {
+      "isi": [
+        "Bercerita kepada satu orang yang kamu percaya, seperti keluarga, sahabat, guru, atau ustaz, sering meringankan beban. Kamu tidak perlu menceritakan semuanya; cukup katakan bahwa kamu sedang butuh teman bicara."
+      ],
+      "sumber": [
+        "Disusun tim. Perlu masukan kajian sosial budaya dan tokoh masyarakat."
+      ]
+    },
+    "langkah": [
+      "Tarik napas pelan beberapa kali, lalu tulis satu hal yang paling membebanimu hari ini.",
+      "Pilih satu langkah kecil yang bisa kamu lakukan hari ini, sekecil apa pun.",
+      "Hubungi satu orang yang kamu percaya dan ceritakan bahwa kamu sedang berat."
+    ],
+    "rujukan": "Bila bebanmu terasa terlalu berat atau berlangsung lama, temui psikolog atau dokter di puskesmas atau rumah sakit. Bila kamu atau orang lain dalam bahaya, tekan tombol bantuan sekarang."
+  }
 }
