@@ -1,0 +1,357 @@
+{
+  "aplikasi": "Ruang Teduh",
+  "versi": "0.1-contoh",
+  "diperbarui": "2026-12-26",
+  "catatan": "CONTOH - belum ditinjau ustaz/psikolog. Seluruh isi file ini adalah bahan uji purwarupa, belum boleh dipakai untuk pengguna sungguhan.",
+  "topik": [
+    {
+      "nama": "Keluarga",
+      "subtopik": [
+        "konflik dengan orang tua",
+        "konflik dengan mertua",
+        "masalah dengan saudara",
+        "mengasuh anak",
+        "merawat orang tua sakit"
+      ]
+    },
+    {
+      "nama": "Pernikahan",
+      "subtopik": [
+        "komunikasi suami istri",
+        "perselingkuhan",
+        "rencana bercerai",
+        "belum dikaruniai anak"
+      ]
+    },
+    {
+      "nama": "Asmara dan jodoh",
+      "subtopik": [
+        "putus cinta",
+        "belum bertemu jodoh",
+        "hubungan ditentang keluarga"
+      ]
+    },
+    {
+      "nama": "Ekonomi",
+      "subtopik": [
+        "utang dan pinjaman online",
+        "kehilangan pekerjaan",
+        "penghasilan tidak cukup"
+      ]
+    },
+    {
+      "nama": "Pekerjaan dan sekolah",
+      "subtopik": [
+        "beban kerja",
+        "konflik dengan atasan atau rekan",
+        "tekanan nilai dan ujian",
+        "bingung memilih jurusan atau karier"
+      ]
+    },
+    {
+      "nama": "Pertemanan dan lingkungan",
+      "subtopik": [
+        "kesepian",
+        "digunjing tetangga",
+        "dirundung"
+      ]
+    },
+    {
+      "nama": "Diri sendiri",
+      "subtopik": [
+        "rendah diri",
+        "cemas berlebihan",
+        "sulit tidur",
+        "sedih berkepanjangan",
+        "sulit mengendalikan marah"
+      ]
+    },
+    {
+      "nama": "Iman dan ibadah",
+      "subtopik": [
+        "merasa jauh dari Allah",
+        "ragu dalam beragama",
+        "malas beribadah",
+        "rasa bersalah atas dosa"
+      ]
+    },
+    {
+      "nama": "Kehilangan dan sakit",
+      "subtopik": [
+        "kematian orang tercinta",
+        "sakit berat diri sendiri atau keluarga"
+      ]
+    },
+    {
+      "nama": "Kekerasan dan bahaya",
+      "bantuan_dulu": true,
+      "subtopik": [
+        "kekerasan dalam rumah tangga",
+        "kekerasan seksual",
+        "keinginan menyakiti diri"
+      ]
+    },
+    {
+      "nama": "Lainnya",
+      "subtopik": [
+        "masalah yang belum ada di daftar"
+      ]
+    }
+  ],
+  "kata_bahaya": {
+    "catatan": "CONTOH - daftar awal, belum ditinjau psikolog. Perlu ditambah ejaan tidak baku dan bahasa daerah.",
+    "tinggi": [
+      "bunuh diri",
+      "bundir",
+      "ingin mati",
+      "pengen mati",
+      "pingin mati",
+      "mau mati",
+      "ingin mati saja",
+      "lebih baik mati",
+      "mengakhiri hidup",
+      "akhiri hidup",
+      "akhiri semuanya",
+      "tidak ingin hidup",
+      "tidak mau hidup",
+      "gak mau hidup",
+      "ga mau hidup",
+      "nggak mau hidup",
+      "capek hidup",
+      "lelah hidup",
+      "menyakiti diri",
+      "melukai diri",
+      "nyakitin diri",
+      "sayat tangan",
+      "menyayat",
+      "silet tangan",
+      "gantung diri",
+      "minum racun",
+      "minum obat banyak",
+      "overdosis",
+      "dipukul suami",
+      "dipukul istri",
+      "dipukuli",
+      "dianiaya",
+      "disiksa",
+      "diperkosa",
+      "dilecehkan",
+      "pelecehan seksual",
+      "kdrt",
+      "diancam dibunuh",
+      "ingin membunuh",
+      "mau membunuh",
+      "pengen bunuh",
+      "lompat dari gedung",
+      "lompat dari jembatan",
+      "terjun dari"
+    ],
+    "sedang": [
+      "putus asa",
+      "tidak ada harapan",
+      "ga ada harapan",
+      "tidak berguna",
+      "tidak berharga",
+      "beban keluarga",
+      "tidak bisa tidur berminggu",
+      "sudah berminggu-minggu",
+      "hampa",
+      "mati rasa"
+    ]
+  },
+  "entri": [
+    {
+      "id": "diri-cemas-01",
+      "topik": "Diri sendiri",
+      "subtopik": "cemas berlebihan",
+      "status": "contoh",
+      "label": "CONTOH - belum ditinjau ustaz/psikolog",
+      "sesuai_remaja": true,
+      "sesuai_remaja_catatan": "usulan tim, perlu ditetapkan psikolog anak",
+      "pengakuan": "Pikiran yang terus berputar soal hal yang belum terjadi itu sangat melelahkan. Kamu tidak berlebihan karena merasakannya, dan bercerita di sini sudah satu langkah yang baik.",
+      "psikologi": {
+        "isi": [
+          "Panduan WHO untuk menghadapi stres mengajarkan cara 'membumi' (grounding): sadari pikiran dan perasaan yang muncul, pelankan napas, rasakan tubuh, lalu arahkan perhatian ke sekitar, misalnya apa yang terlihat dan terdengar saat ini. Tujuannya bukan menghapus cemas, tapi supaya kamu tidak terseret olehnya.",
+          "David D. Burns menjelaskan bahwa perasaan sangat dipengaruhi cara kita menafsirkan keadaan. Cemas sering ikut membesar karena pikiran seperti 'pasti akan gagal' atau 'semua akan berantakan'. Menuliskan pikiran itu lalu menjawabnya dengan kalimat yang lebih seimbang bisa membantu mengendurkan cemas."
+        ],
+        "sumber": [
+          "World Health Organization (2020). Doing What Matters in Times of Stress: An Illustrated Guide. Halaman: [diisi saat tinjauan]",
+          "David D. Burns. Feeling Good: The New Mood Therapy. Halaman: [diisi saat tinjauan]"
+        ]
+      },
+      "islam": {
+        "isi": [
+          "Islam mengajarkan ikhtiar sebaik mungkin, lalu menyerahkan hasilnya kepada Allah. Mengingat Allah lewat zikir dan doa menjadi cara menenangkan hati.",
+          "Dr. 'Aidh al-Qarni dalam La Tahzan banyak mengajak pembaca hidup untuk hari ini: tidak memikul beban hari esok sekarang, dan tidak terus menyesali hari kemarin."
+        ],
+        "dalil": [
+          {
+            "jenis": "ayat",
+            "rujukan": "QS Ar-Ra'd (13): 28",
+            "arab": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+            "terjemahan": "Ingatlah, hanya dengan mengingati Allah-lah hati menjadi tenteram.",
+            "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+          },
+          {
+            "jenis": "ayat",
+            "rujukan": "QS Al-Baqarah (2): 286, bagian awal",
+            "arab": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+            "terjemahan": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+            "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+          },
+          {
+            "jenis": "hadis",
+            "rujukan": "HR Bukhari no. 6369, dari Anas bin Malik",
+            "derajat": "sahih (Shahih al-Bukhari)",
+            "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",
+            "terjemahan": "Nabi biasa berdoa: \"Ya Allah, aku berlindung kepada-Mu dari kegelisahan dan kesedihan, dari lemah dan malas...\" (doa ini berlanjut hingga berlindung dari terlilit utang dan dikuasai orang lain).",
+            "catatan_sumber": "terjemahan bebas tim dari sunnah.com dan en.tohed.com; perlu dicek ustaz"
+          }
+        ],
+        "sumber": [
+          "Dr. 'Aidh al-Qarni. La Tahzan (Jangan Bersedih). Halaman: [diisi saat tinjauan]"
+        ]
+      },
+      "sosbud": {
+        "isi": [
+          "Di lingkungan kita, bercerita kepada satu orang yang dipercaya (pasangan, saudara, sahabat, atau guru ngaji) sering lebih menenangkan daripada memendam sendiri. Kamu bisa memulai dengan kalimat sederhana seperti 'Aku lagi banyak pikiran, boleh cerita sebentar?'"
+        ],
+        "sumber": [
+          "Disusun tim. Perlu masukan kajian sosial budaya dan tokoh masyarakat."
+        ]
+      },
+      "langkah": [
+        "Coba latihan membumi 2 menit: sebutkan dalam hati 5 benda yang kamu lihat, 4 suara yang kamu dengar, dan rasakan kaki menapak di lantai.",
+        "Tulis satu pikiran yang paling mencemaskan, lalu tulis di bawahnya jawaban yang lebih seimbang, seperti saat menasihati teman.",
+        "Baca doa dari hadis di atas dengan pelan setelah salat."
+      ],
+      "rujukan": "Bila cemas berlangsung berminggu-minggu sampai mengganggu tidur, makan, kerja, atau sekolah, temui psikolog atau dokter di puskesmas atau rumah sakit. Bila muncul pikiran menyakiti diri, tekan tombol bantuan."
+    },
+    {
+      "id": "diri-sedih-01",
+      "topik": "Diri sendiri",
+      "subtopik": "sedih berkepanjangan",
+      "status": "contoh",
+      "label": "CONTOH - belum ditinjau ustaz/psikolog",
+      "sesuai_remaja": true,
+      "sesuai_remaja_catatan": "usulan tim, perlu ditetapkan psikolog anak",
+      "pengakuan": "Sedih yang tidak kunjung pergi bisa membuat hari terasa berat dan panjang. Perasaanmu nyata, dan kamu tidak harus menanggungnya sendirian.",
+      "psikologi": {
+        "isi": [
+          "Panduan WHO mengajak kita 'memberi ruang' bagi perasaan sulit: menamai perasaan itu, menyadari di bagian tubuh mana ia terasa, dan membiarkannya ada tanpa dilawan terus-menerus. Melawan perasaan sering justru membuatnya makin kuat.",
+          "Panduan yang sama menyarankan tetap melakukan hal kecil yang sesuai nilai yang kamu pegang, misalnya menyapa keluarga atau merapikan satu sudut kamar, walaupun suasana hati belum membaik.",
+          "David D. Burns mencatat bahwa saat sedih, pikiran mudah memukul rata, misalnya 'aku selalu gagal'. Mengenali pola pikir seperti itu membantu melihat keadaan dengan lebih adil."
+        ],
+        "sumber": [
+          "World Health Organization (2020). Doing What Matters in Times of Stress: An Illustrated Guide. Halaman: [diisi saat tinjauan]",
+          "David D. Burns. Feeling Good: The New Mood Therapy. Halaman: [diisi saat tinjauan]"
+        ]
+      },
+      "islam": {
+        "isi": [
+          "Mengadu kepada Allah bukan tanda lemah iman. Nabi Ya'qub, ketika berduka kehilangan anaknya, menumpahkan kesedihannya kepada Allah.",
+          "Kesedihan yang dihadapi dengan sabar juga bernilai di sisi Allah, sebagaimana kabar dalam hadis sahih di bawah.",
+          "Dr. 'Aidh al-Qarni dalam La Tahzan mengingatkan bahwa kesedihan tidak mengubah apa yang sudah terjadi, dan mengajak mengisi hari ini dengan hal yang bermanfaat."
+        ],
+        "dalil": [
+          {
+            "jenis": "ayat",
+            "rujukan": "QS Yusuf (12): 86",
+            "arab": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",
+            "terjemahan": "Ya'qub menjawab: \"Sesungguhnya hanyalah kepada Allah aku mengadukan kesusahan dan kesedihanku, dan aku mengetahui dari Allah apa yang kamu tiada mengetahuinya.\"",
+            "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+          },
+          {
+            "jenis": "ayat",
+            "rujukan": "QS Al-Insyirah (94): 5-6",
+            "arab": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+            "terjemahan": "Karena sesungguhnya sesudah kesulitan itu ada kemudahan, sesungguhnya sesudah kesulitan itu ada kemudahan.",
+            "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+          },
+          {
+            "jenis": "hadis",
+            "rujukan": "HR Bukhari no. 5641-5642 dan Muslim no. 2573, dari Abu Sa'id al-Khudri dan Abu Hurairah",
+            "derajat": "sahih (disepakati Bukhari dan Muslim)",
+            "terjemahan": "Tidaklah seorang muslim tertimpa keletihan, sakit, kegelisahan, kesedihan, gangguan, dan kesusahan, bahkan duri yang menusuknya, kecuali Allah menghapus sebagian kesalahannya karena hal itu.",
+            "catatan_sumber": "terjemahan bebas tim dari sunnah.com; perlu dicek ustaz"
+          }
+        ],
+        "sumber": [
+          "Dr. 'Aidh al-Qarni. La Tahzan (Jangan Bersedih). Halaman: [diisi saat tinjauan]"
+        ]
+      },
+      "sosbud": {
+        "isi": [
+          "Banyak orang memilih diam karena takut dianggap kurang bersyukur. Padahal menyampaikan bahwa kita sedang tidak baik-baik saja kepada orang terdekat adalah hal yang wajar. Kegiatan bersama seperti pengajian, kerja bakti, atau sekadar duduk bersama keluarga bisa membantu kamu tidak merasa sendiri."
+        ],
+        "sumber": [
+          "Disusun tim. Perlu masukan kajian sosial budaya dan tokoh masyarakat."
+        ]
+      },
+      "langkah": [
+        "Tulis satu kalimat tentang apa yang kamu rasakan hari ini, tanpa menilai dirimu.",
+        "Pilih satu kegiatan kecil yang biasanya kamu suka atau berguna, lalu lakukan 10 menit saja.",
+        "Kabari satu orang yang kamu percaya bahwa kamu sedang berat."
+      ],
+      "rujukan": "Bila sedih terasa hampir setiap hari selama lebih dari dua minggu, kamu kehilangan minat pada hal yang dulu disukai, atau sulit menjalani kegiatan harian, temui psikolog atau dokter di puskesmas atau rumah sakit. Bila muncul pikiran mengakhiri hidup, tekan tombol bantuan sekarang."
+    },
+    {
+      "id": "diri-rendah-01",
+      "topik": "Diri sendiri",
+      "subtopik": "rendah diri",
+      "status": "contoh",
+      "label": "CONTOH - belum ditinjau ustaz/psikolog",
+      "sesuai_remaja": true,
+      "sesuai_remaja_catatan": "usulan tim, perlu ditetapkan psikolog anak",
+      "pengakuan": "Merasa diri kurang dibanding orang lain itu menyakitkan, apalagi kalau terus terbawa setiap hari. Kamu berharga, juga saat kamu belum merasakannya.",
+      "psikologi": {
+        "isi": [
+          "Kristin Neff menjelaskan kasih sayang pada diri sendiri (self-compassion) dalam tiga bagian: bersikap baik pada diri sendiri saat gagal, ingat bahwa semua orang pernah gagal dan merasa kurang, dan menyadari perasaan sulit tanpa larut di dalamnya.",
+          "David D. Burns menyebut kebiasaan memberi cap pada diri sendiri, misalnya 'aku bodoh' atau 'aku pecundang', sebagai salah satu pola pikir yang menyesatkan. Satu kesalahan adalah perbuatan, bukan seluruh dirimu."
+        ],
+        "sumber": [
+          "Kristin Neff. Self-Compassion: The Proven Power of Being Kind to Yourself. Halaman: [diisi saat tinjauan]",
+          "David D. Burns. Feeling Good: The New Mood Therapy. Halaman: [diisi saat tinjauan]"
+        ]
+      },
+      "islam": {
+        "isi": [
+          "Al-Qur'an menyebut manusia diciptakan dalam bentuk yang sebaik-baiknya, dan hadis sahih menegaskan bahwa yang Allah lihat adalah hati dan amal, bukan rupa atau harta. Ukuran berharganya seseorang di sisi Allah bukan apa yang sering dibandingkan orang."
+        ],
+        "dalil": [
+          {
+            "jenis": "ayat",
+            "rujukan": "QS At-Tin (95): 4",
+            "arab": "لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ",
+            "terjemahan": "Sesungguhnya Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya.",
+            "catatan_sumber": "terjemahan dikutip dari tafsirweb.com; samakan dengan Qur'an Kemenag edisi terbaru saat tinjauan"
+          },
+          {
+            "jenis": "hadis",
+            "rujukan": "HR Muslim no. 2564, dari Abu Hurairah",
+            "derajat": "sahih (Shahih Muslim)",
+            "terjemahan": "Sesungguhnya Allah tidak melihat rupa dan harta kalian, tetapi Dia melihat hati dan amal kalian.",
+            "catatan_sumber": "terjemahan bebas tim dari sunnah.com (riwayat 2564c); perlu dicek ustaz"
+          }
+        ],
+        "sumber": [
+          "Rujukan buku ustaz belum dipilih; dilengkapi saat tinjauan."
+        ]
+      },
+      "sosbud": {
+        "isi": [
+          "Perbandingan dengan tetangga, saudara, atau teman di media sosial sering membuat kita merasa tertinggal. Mengurangi waktu melihat media sosial dan bergaul dengan orang yang menghargaimu apa adanya bisa membantu."
+        ],
+        "sumber": [
+          "Disusun tim. Perlu masukan kajian sosial budaya dan tokoh masyarakat."
+        ]
+      },
+      "langkah": [
+        "Tulis tiga hal yang sudah kamu lakukan dengan baik minggu ini, sekecil apa pun.",
+        "Saat muncul kalimat keras pada diri sendiri, tanyakan: apakah aku akan bicara begitu kepada sahabatku?",
+        "Kurangi satu kebiasaan yang membuatmu terus membandingkan diri, misalnya membatasi media sosial malam hari."
+      ],
+      "rujukan": "Bila rasa rendah diri membuatmu menarik diri dari orang lain, sulit sekolah atau bekerja, atau muncul pikiran menyakiti diri, temui psikolog atau tekan tombol bantuan."
+    }
+  ]
+}
