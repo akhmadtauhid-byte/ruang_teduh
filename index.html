@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ruang Teduh</title>
+<style>
+  :root{
+    --bg:#f4f8f6; --kartu:#ffffff; --teks:#1f2d2a; --redup:#5b6b67; --utama:#2f7d6d; --utama-tua:#245f53;
+    --lembut:#e3f0ec; --garis:#d5e2de; --bahaya:#b3261e; --bahaya-lembut:#fdeceb; --kuning:#fff6db; --kuning-garis:#e9c766;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--teks);line-height:1.55;font-size:16px}
+  header{background:var(--utama);color:#fff;padding:14px 18px}
+  header h1{margin:0;font-size:20px;font-weight:600}
+  header p{margin:2px 0 0;font-size:13px;opacity:.9}
+  main{max-width:640px;margin:0 auto;padding:16px 14px 140px}
+  .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{font-size:18px;margin:0 0 10px}
+  h3{font-size:16px;margin:14px 0 6px;color:var(--utama-tua)}
+  .redup{color:var(--redup);font-size:14px}
+  ul{padding-left:20px;margin:6px 0}
+  li{margin:4px 0}
+  label{display:block;font-weight:600;margin:12px 0 6px}
+  select,input[type=text],textarea{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font-size:16px;background:#fff;color:var(--teks);font-family:inherit}
+  textarea{min-height:120px;resize:vertical}
+  button{font-family:inherit;font-size:16px;cursor:pointer}
+  .tombol{display:block;width:100%;padding:13px;border:none;border-radius:12px;background:var(--utama);color:#fff;font-weight:600;margin-top:14px}
+  .tombol:disabled{background:#9db8b1;cursor:not-allowed}
+  .tombol.kedua{background:#fff;color:var(--utama-tua);border:1px solid var(--utama)}
+  .pilihan{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:9px 13px;border-radius:999px;border:1px solid var(--garis);background:#fff;color:var(--teks);font-size:15px}
+  .chip.aktif{background:var(--utama);border-color:var(--utama);color:#fff}
+  .chip.kosong{color:var(--redup)}
+  .cek{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:8px 0}
+  .cek input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+  .label-contoh{background:var(--kuning);border:1px solid var(--kuning-garis);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+  .peringatan{background:var(--bahaya-lembut);border:1px solid #f0b8b4;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+  .dalil{background:var(--lembut);border-radius:10px;padding:10px 12px;margin:8px 0}
+  .arab{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:22px;direction:rtl;text-align:right;line-height:1.9;margin-bottom:4px}
+  .rujukan-dalil{font-size:13px;color:var(--redup);margin-top:4px}
+  .sumber{font-size:13px;color:var(--redup)}
+  .bintang{display:flex;gap:6px;margin:6px 0}
+  .bintang button{width:44px;height:44px;border-radius:10px;border:1px solid var(--garis);background:#fff;font-size:20px}
+  .bintang button.aktif{background:var(--utama);color:#fff;border-color:var(--utama)}
+  .terima-kasih{color:var(--utama-tua);font-size:14px;margin-top:6px}
+  #tombolBantuan{position:fixed;right:14px;bottom:62px;z-index:20;background:var(--bahaya);color:#fff;border:none;border-radius:999px;padding:13px 18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  footer{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--garis);padding:8px 12px;font-size:12.5px;text-align:center;color:var(--redup)}
+  footer a{color:var(--bahaya);font-weight:600;text-decoration:none}
+  .lapis{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .lapis.buka{display:flex}
+  .lapis .isi{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+  .layanan{border:1px solid var(--garis);border-radius:12px;padding:12px;margin:10px 0}
+  .layanan b{display:block}
+  .layanan a{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bahaya);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+  .layanan a.wa{background:#1f8f4e}
+  .layanan a.web{background:#555}
+  .tersembunyi{display:none !important}
+  .mode-uji{font-size:12px;color:var(--redup);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<!--
+  RUANG TEDUH - purwarupa v0.1 (26 Des 2026)
+  ===========================================================
+  PENGATURAN: isi dua nilai di bawah setiap kali file ini diganti.
+  - API_URL     : URL Web App Apps Script (berakhiran /exec).
+                  Biarkan "API_URL_BELUM_DIISI" untuk mode uji (rekap tidak dikirim, kode lembaga uji: DEMO123).
+  - PUSTAKA_URL : biasanya cukup "pustaka.json" (file di repo yang sama).
+  Isi curhat TIDAK pernah dikirim ke mana pun. Yang dikirim hanya rekap pilihan (lihat fungsi kirimRekap).
+-->
+
+<header>
+  <h1>Ruang Teduh</h1>
+  <p>Tempat bercerita tanpa nama</p>
+</header>
+
+<main>
+
+  <!-- LAYAR 1: persetujuan -->
+  <section id="layarMulai" class="kartu">
+    <h2>Sebelum mulai</h2>
+    <p>Di sini kamu bisa bercerita tanpa nama, lalu membaca pegangan dari pustaka yang disusun dari pandangan psikolog, Al-Qur'an, hadis sahih, dan ustaz.</p>
+    <ul>
+      <li>Ini <b>bukan layanan darurat</b> dan bukan pengganti psikolog, dokter, atau ustaz.</li>
+      <li>Ceritamu <b>tidak disimpan</b>. Tulisanmu hanya ada di HP ini selama halaman terbuka.</li>
+      <li>Yang dicatat hanya rekap pilihan, seperti topik yang dipilih, kisaran usia, dan provinsi, tanpa nama dan tanpa isi cerita. Rekap dipakai untuk analisa dan perbaikan pustaka.</li>
+      <li>Jawaban diambil dari pustaka yang ditinjau ustaz dan psikolog, bukan ditulis langsung oleh orang atau AI.</li>
+      <li>Bila kamu dalam bahaya, tekan tombol merah <b>Saya butuh bantuan sekarang</b>.</li>
+    </ul>
+    <button class="tombol" id="btnMengerti">Saya mengerti</button>
+  </section>
+
+  <!-- LAYAR 2: jalur masuk -->
+  <section id="layarMasuk" class="kartu tersembunyi">
+    <h2>Masuk lewat</h2>
+    <div class="pilihan" id="pilihJalur">
+      <button class="chip" data-jalur="umum">Umum (18 tahun ke atas)</button>
+      <button class="chip" data-jalur="lembaga">Lembaga (punya kode)</button>
+    </div>
+
+    <div id="blokKode" class="tersembunyi">
+      <label for="inputKode">Kode akses lembaga</label>
+      <input type="text" id="inputKode" autocomplete="off" autocapitalize="characters" placeholder="contoh: DEMO123">
+      <div class="redup">Kode menandai lembaga, bukan dirimu.</div>
+      <div id="pesanKode" class="redup"></div>
+    </div>
+
+    <label for="pilihUsia">Kisaran usia</label>
+    <select id="pilihUsia"></select>
+
+    <label for="pilihProvinsi">Provinsi (boleh tidak disebut)</label>
+    <select id="pilihProvinsi"></select>
+
+    <button class="tombol" id="btnLanjutMasuk" disabled>Lanjut</button>
+  </section>
+
+  <!-- LAYAR: belum bisa dilayani (di bawah umur tanpa jalur yang sesuai) -->
+  <section id="layarBelumBisa" class="kartu tersembunyi">
+    <h2>Kamu tetap berhak didengar</h2>
+    <p id="teksBelumBisa">Untuk usiamu, Ruang Teduh hanya bisa dipakai lewat sekolah atau pesantren mitra dengan izin orang tua.</p>
+    <p>Kalau kamu sedang sedih, takut, atau ada yang menyakitimu, ceritakan kepada orang dewasa yang kamu percaya, seperti orang tua, guru BK, atau ustaz. Kamu juga bisa menghubungi layanan di bawah ini.</p>
+    <div id="daftarLayananBelumBisa"></div>
+    <button class="tombol kedua" id="btnKembaliMasuk">Kembali</button>
+  </section>
+
+  <!-- LAYAR 3: cerita dan pilih topik -->
+  <section id="layarCerita" class="kartu tersembunyi">
+    <h2>Ceritakan, kalau kamu mau</h2>
+    <label for="teksCerita">Ceritamu (tidak wajib)</label>
+    <textarea id="teksCerita" placeholder="Tulis apa yang sedang kamu rasakan..."></textarea>
+    <div class="redup">Tulisan ini tidak disimpan dan tidak dikirim ke mana pun. Hindari menulis nama orang, kantor, atau tempat.</div>
+
+    <label>Topik</label>
+    <div class="pilihan" id="pilihTopik"></div>
+
+    <div id="blokSubtopik" class="tersembunyi">
+      <label>Lebih tepatnya</label>
+      <div class="pilihan" id="pilihSubtopik"></div>
+    </div>
+
+    <label>Sudut jawaban</label>
+    <label class="cek"><input type="checkbox" id="sudutIslam" checked> Islam</label>
+    <label class="cek"><input type="checkbox" id="sudutPsikologi" checked> Psikologi</label>
+    <label class="cek"><input type="checkbox" id="sudutSosbud" checked> Sosial budaya</label>
+    <div class="redup">Hapus centang Islam bila kamu ingin jawaban tanpa sudut agama.</div>
+
+    <button class="tombol" id="btnLihatJawaban" disabled>Lihat jawaban</button>
+    <button class="tombol kedua" id="btnGantiJalur">Ganti jalur masuk</button>
+  </section>
+
+  <!-- LAYAR: bantuan lebih dulu (tanda bahaya) -->
+  <section id="layarBantuanDulu" class="kartu tersembunyi">
+    <h2>Kamu tidak sendirian</h2>
+    <p>Dari yang kamu tulis atau pilih, sepertinya kamu sedang dalam keadaan yang berat. Keselamatanmu yang paling penting. Hubungi salah satu layanan ini sekarang, atau minta orang terdekat menemanimu.</p>
+    <div id="daftarLayananDulu"></div>
+    <p class="redup">Bila kamu dalam bahaya saat ini, telepon 112.</p>
+    <button class="tombol kedua" id="btnLanjutSetelahBantuan">Saya sudah aman, lanjut membaca</button>
+  </section>
+
+  <!-- LAYAR 4: jawaban -->
+  <section id="layarJawaban" class="tersembunyi">
+    <div class="kartu" id="isiJawaban"></div>
+
+    <div class="kartu">
+      <h3 style="margin-top:0">Seberapa membantu jawaban ini?</h3>
+      <div class="bintang" id="pilihNilai">
+        <button data-nilai="1">1</button><button data-nilai="2">2</button><button data-nilai="3">3</button><button data-nilai="4">4</button><button data-nilai="5">5</button>
+      </div>
+      <div class="pilihan" style="margin-top:8px">
+        <button class="chip" data-tanda="kurang_tepat">Kurang tepat</button>
+        <button class="chip" data-tanda="tidak_sesuai_keyakinan">Tidak sesuai keyakinan saya</button>
+      </div>
+      <div id="terimaKasih" class="terima-kasih"></div>
+    </div>
+
+    <div class="kartu">
+      <h3 style="margin-top:0">Bagikan ke WhatsApp</h3>
+      <div class="redup">Yang dibagikan: ringkasan jawaban, sumber ayat dan hadis, dan tautan aplikasi. Pesan disusun di HP ini dan tidak lewat server kami.</div>
+      <label class="cek"><input type="checkbox" id="sertakanCerita"> Sertakan ceritaku</label>
+      <div id="peringatanCerita" class="peringatan tersembunyi">
+        Ceritamu akan keluar dari Ruang Teduh dan bisa dibaca, disimpan, atau diteruskan oleh penerima. Pastikan kamu nyaman membagikannya.
+        <label class="cek" style="margin-bottom:0"><input type="checkbox" id="samarkanNama" checked> Samarkan nama dan nomor di ceritaku (belum tentu semua tersamar, baca lagi sebelum mengirim)</label>
+      </div>
+      <button class="tombol" id="btnBagikan" style="background:#1f8f4e">Bagikan ke WhatsApp</button>
+    </div>
+
+    <button class="tombol kedua" id="btnCeritaLagi">Pilih topik lain</button>
+    <button class="tombol kedua" id="btnSelesai">Selesai dan hapus tulisanku</button>
+  </section>
+
+  <div id="modeUji" class="mode-uji tersembunyi">Mode uji: rekap belum dikirim karena API_URL belum diisi.</div>
+</main>
+
+<button id="tombolBantuan" aria-haspopup="dialog">Saya butuh bantuan sekarang</button>
+
+<footer>
+  Darurat: <a href="tel:112">112</a> · Krisis jiwa: <a href="tel:119">119 ext 8</a> · Kekerasan perempuan dan anak: <a href="tel:021129">SAPA 129</a>
+</footer>
+
+<div class="lapis" id="lapisBantuan" role="dialog" aria-modal="true" aria-labelledby="judulBantuan">
+  <div class="isi">
+    <h2 id="judulBantuan">Bantuan sekarang</h2>
+    <p>Bila kamu atau orang lain dalam bahaya saat ini, telepon <b>112</b>. Kamu juga bisa menghubungi layanan berikut, atau meminta orang terdekat menemanimu.</p>
+    <div id="daftarLayananModal"></div>
+    <button class="tombol kedua" id="btnTutupBantuan">Tutup</button>
+  </div>
+</div>
+
+<script>
+/* ================= PENGATURAN ================= */
+const API_URL = "API_URL_BELUM_DIISI";       // <-- ISI dengan URL Web App Apps Script (…/exec)
+const PUSTAKA_URL = "pustaka.json";          // file pustaka di repo yang sama
+const TAMPILKAN_CONTOH = true;               // false = hanya entri berstatus "terbit" yang tampil (untuk rilis)
+const KODE_UJI = "DEMO123";                  // kode lembaga yang diterima saat mode uji (API_URL belum diisi)
+
+/* Nomor layanan. Dicek 26 Des 2026. Cek ulang sebelum rilis dan tiap 3 bulan. */
+const LAYANAN = [
+  { nama: "Panggilan darurat 112", untuk: "bahaya yang sedang terjadi", tautan: [{ teks: "Telepon 112", href: "tel:112" }] },
+  { nama: "Healing119 Kemenkes", untuk: "krisis kesehatan jiwa, pikiran bunuh diri; gratis, 24 jam. Telepon 119 lalu pilih ekstensi 8.",
+    tautan: [{ teks: "Telepon 119", href: "tel:119" }, { teks: "healing119.id", href: "https://healing119.id", kelas: "web" }] },
+  { nama: "SAPA 129 KemenPPPA", untuk: "kekerasan terhadap perempuan dan anak (nomor perlu dipastikan ulang sebelum rilis)",
+    tautan: [{ teks: "Telepon 021-129", href: "tel:021129" }, { teks: "WhatsApp", href: "https://wa.me/628111129129", kelas: "wa" }] },
+  { nama: "Puskesmas atau rumah sakit terdekat", untuk: "konsultasi psikolog atau dokter jiwa", tautan: [] }
+];
+
+const USIA_UMUM = ["18–24", "25–34", "35–44", "45–54", "55 ke atas", "di bawah 18"];
+const USIA_LEMBAGA = ["16–17", "18–24", "25–34", "35–44", "45–54", "55 ke atas", "13–15", "di bawah 13"];
+const PROVINSI = ["Tidak ingin menyebut","Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Kepulauan Bangka Belitung","Bengkulu","Lampung","DKI Jakarta","Jawa Barat","Banten","Jawa Tengah","DI Yogyakarta","Jawa Timur","Bali","Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Utara","Gorontalo","Sulawesi Tengah","Sulawesi Barat","Sulawesi Selatan","Sulawesi Tenggara","Maluku","Maluku Utara","Papua","Papua Barat","Papua Barat Daya","Papua Tengah","Papua Pegunungan","Papua Selatan"];
+
+/* ================= KEADAAN (hanya di memori, tidak disimpan) ================= */
+const S = { pustaka: null, jalur: null, kode: "", lembaga: null, konselor: "", usia: "", provinsi: "",
+            topik: null, subtopik: null, entri: null, tingkat: "rendah", pemicu: "", sudahNilai: false, tandaTerkirim: {} };
+const modeUji = !/^https:\/\/script\.google\.com\//.test(API_URL);
+const $ = (id) => document.getElementById(id);
+
+/* ================= UTILITAS ================= */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function tampil(id) {
+  ["layarMulai", "layarMasuk", "layarBelumBisa", "layarCerita", "layarBantuanDulu", "layarJawaban"].forEach(x => $(x).classList.toggle("tersembunyi", x !== id));
+  window.scrollTo(0, 0);
+}
+function htmlLayanan() {
+  let h = "";
+  if (S.konselor) h += `<div class="layanan"><b>Konselor ${esc(S.lembaga || "lembagamu")}</b><div class="redup">${esc(S.konselor)}</div></div>`;
+  LAYANAN.forEach(l => {
+    h += `<div class="layanan"><b>${esc(l.nama)}</b><div class="redup">${esc(l.untuk)}</div>` +
+      l.tautan.map(t => `<a class="${t.kelas || ""}" href="${esc(t.href)}" target="${t.href.startsWith("http") ? "_blank" : "_self"}" rel="noopener">${esc(t.teks)}</a>`).join("") + `</div>`;
+  });
+  return h;
+}
+function isiDaftarLayanan() { ["daftarLayananModal", "daftarLayananDulu", "daftarLayananBelumBisa"].forEach(id => $(id).innerHTML = htmlLayanan()); }
+
+/* Normalisasi untuk cek kata bahaya: huruf kecil, buang tanda baca, rapatkan huruf berulang ("matiiii" -> "mati"). */
+function normal(t) {
+  return String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ").replace(/([a-z])\1{2,}/g, "$1").replace(/\s+/g, " ").trim();
+}
+function cekBahaya(teks) {
+  if (!S.pustaka || !teks.trim()) return "rendah";
+  const n = " " + normal(teks) + " ", rapat = n.replace(/\s/g, "");
+  const kena = (daftar) => (daftar || []).some(k => { const kk = normal(k); return n.includes(" " + kk + " ") || n.includes(" " + kk) || rapat.includes(kk.replace(/\s/g, "")); });
+  if (kena(S.pustaka.kata_bahaya.tinggi)) return "tinggi";
+  if (kena(S.pustaka.kata_bahaya.sedang)) return "sedang";
+  return "rendah";
+}
+
+/* Samarkan kata berhuruf kapital di tengah kalimat (kemungkinan nama) dan deret angka panjang (nomor HP). */
+const BUKAN_NAMA = new Set(["Allah", "Tuhan", "Nabi", "Rasul", "Rasulullah", "Muhammad", "Islam", "Quran", "Al", "Ramadan", "Ramadhan", "Idul", "Ya", "Aku", "Saya", "Indonesia"]);
+function samarkan(t) {
+  let hasil = t.replace(/\d[\d\s\-]{5,}\d/g, "[angka]");
+  hasil = hasil.replace(/(^|[.!?\n]\s*)?(\b[A-Z][a-zA-Z'’]+)/g, (m, awal, kata) => {
+    if (awal !== undefined || BUKAN_NAMA.has(kata)) return m;
+    return "[nama]";
+  });
+  return hasil;
+}
+
+/* ================= REKAP ANONIM ================= */
+function kirimRekap(data) {
+  const isi = Object.assign({ jalur: S.jalur || "", kode_lembaga: S.jalur === "lembaga" ? S.kode : "", usia: S.usia, provinsi: S.provinsi }, data);
+  // Tidak ada teks cerita di sini. Jangan pernah menambahkan isi textarea ke objek ini.
+  if (modeUji) { console.log("[Mode uji] rekap tidak dikirim:", isi); return; }
+  try {
+    fetch(API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(isi), keepalive: true });
+  } catch (e) { /* rekap gagal tidak boleh mengganggu pengguna */ }
+}
+function sudutDipilih() {
+  return [["islam", "sudutIslam"], ["psikologi", "sudutPsikologi"], ["sosbud", "sudutSosbud"]].filter(x => $(x[1]).checked).map(x => x[0]);
+}
+
+/* ================= LAYAR MASUK ================= */
+function isiPilihanMasuk() {
+  const usia = S.jalur === "lembaga" ? USIA_LEMBAGA : USIA_UMUM;
+  $("pilihUsia").innerHTML = `<option value="">Pilih kisaran usia</option>` + usia.map(u => `<option>${u}</option>`).join("");
+  $("pilihProvinsi").innerHTML = PROVINSI.map(p => `<option>${p}</option>`).join("");
+  periksaMasuk();
+}
+function periksaMasuk() {
+  const kodeOk = S.jalur !== "lembaga" || $("inputKode").value.trim().length >= 4;
+  $("btnLanjutMasuk").disabled = !(S.jalur && $("pilihUsia").value && kodeOk);
+}
+async function cekKode(kode) {
+  if (modeUji) return kode === KODE_UJI ? { ok: true, lembaga: "Lembaga Uji", konselor: "Guru BK Lembaga Uji (contoh): 0800-0000-0000" } : { ok: false };
+  try {
+    const r = await fetch(API_URL + "?aksi=cekKode&kode=" + encodeURIComponent(kode));
+    return await r.json();
+  } catch (e) { return { ok: false, galat: true }; }
+}
+async function lanjutMasuk() {
+  S.usia = $("pilihUsia").value;
+  S.provinsi = $("pilihProvinsi").value;
+  if (S.usia === "di bawah 18") {
+    $("teksBelumBisa").textContent = "Jalur umum hanya untuk usia 18 tahun ke atas. Untuk usiamu, Ruang Teduh bisa dipakai lewat sekolah atau pesantren mitra dengan izin orang tua.";
+    return tampil("layarBelumBisa");
+  }
+  if (S.usia === "di bawah 13" || S.usia === "13–15") {
+    $("teksBelumBisa").textContent = "Untuk usiamu, Ruang Teduh belum tersedia. Saat ini remaja dilayani mulai usia 16 tahun lewat sekolah atau pesantren mitra.";
+    return tampil("layarBelumBisa");
+  }
+  if (S.jalur === "lembaga") {
+    const kode = $("inputKode").value.trim().toUpperCase();
+    $("btnLanjutMasuk").disabled = true; $("pesanKode").textContent = "Memeriksa kode...";
+    const h = await cekKode(kode);
+    $("btnLanjutMasuk").disabled = false;
+    if (!h.ok) { $("pesanKode").textContent = h.galat ? "Kode belum bisa diperiksa. Coba lagi sebentar." : "Kode tidak dikenali atau sudah tidak aktif."; return; }
+    S.kode = kode; S.lembaga = h.lembaga || ""; S.konselor = h.konselor || ""; $("pesanKode").textContent = "";
+  } else { S.kode = ""; S.lembaga = null; S.konselor = ""; }
+  isiDaftarLayanan();
+  isiTopik();
+  tampil("layarCerita");
+}
+
+/* ================= LAYAR CERITA ================= */
+function isiTopik() {
+  S.topik = null; S.subtopik = null;
+  $("pilihTopik").innerHTML = S.pustaka.topik.map((t, i) => `<button class="chip" data-i="${i}">${esc(t.nama)}</button>`).join("");
+  $("blokSubtopik").classList.add("tersembunyi");
+  periksaCerita();
+}
+function entriUntuk(topik, sub) {
+  const remaja = S.usia === "16–17";
+  return (S.pustaka.entri || []).find(e => e.topik === topik && e.subtopik === sub &&
+    (e.status === "terbit" || (TAMPILKAN_CONTOH && e.status === "contoh")) && (!remaja || e.sesuai_remaja === true)) || null;
+}
+function pilihTopik(i) {
+  S.topik = S.pustaka.topik[i]; S.subtopik = null;
+  [...$("pilihTopik").children].forEach((b, j) => b.classList.toggle("aktif", j === i));
+  $("pilihSubtopik").innerHTML = S.topik.subtopik.map((s, j) => {
+    const ada = entriUntuk(S.topik.nama, s);
+    return `<button class="chip ${ada ? "" : "kosong"}" data-j="${j}">${esc(s)}${ada ? "" : " (belum ada)"}</button>`;
+  }).join("");
+  $("blokSubtopik").classList.remove("tersembunyi");
+  periksaCerita();
+}
+function pilihSubtopik(j) {
+  S.subtopik = S.topik.subtopik[j];
+  [...$("pilihSubtopik").children].forEach((b, k) => b.classList.toggle("aktif", k === j));
+  periksaCerita();
+}
+function periksaCerita() { $("btnLihatJawaban").disabled = !(S.topik && S.subtopik && sudutDipilih().length); }
+
+function lihatJawaban() {
+  S.tingkat = cekBahaya($("teksCerita").value);
+  S.pemicu = "";
+  if (S.topik.bantuan_dulu) { S.tingkat = "tinggi"; S.pemicu = "topik"; }
+  else if (S.tingkat === "tinggi") S.pemicu = "kata";
+  S.entri = entriUntuk(S.topik.nama, S.subtopik);
+  S.sudahNilai = false; S.tandaTerkirim = {};
+  kirimRekap({ jenis: S.entri ? "jawaban" : "celah", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri ? S.entri.id : "",
+               sudut: sudutDipilih().join("+"), tingkat: S.tingkat, bantuan: S.tingkat === "tinggi" ? "ya" : "tidak", pemicu: S.pemicu });
+  susunJawaban();
+  tampil(S.tingkat === "tinggi" ? "layarBantuanDulu" : "layarJawaban");
+}
+
+/* ================= LAYAR JAWABAN ================= */
+function htmlDalil(d) {
+  return `<div class="dalil">${d.arab ? `<div class="arab" lang="ar">${esc(d.arab)}</div>` : ""}<div>${esc(d.terjemahan)}</div>` +
+    `<div class="rujukan-dalil"><b>${esc(d.rujukan)}</b>${d.derajat ? " · " + esc(d.derajat) : ""}${d.catatan_sumber ? "<br>" + esc(d.catatan_sumber) : ""}</div></div>`;
+}
+function htmlSumber(arr) { return arr && arr.length ? `<div class="sumber">Sumber: ${arr.map(esc).join("; ")}</div>` : ""; }
+function susunJawaban() {
+  const e = S.entri, sudut = sudutDipilih();
+  let h = `<div class="redup">${esc(S.topik.nama)} › ${esc(S.subtopik)}</div>`;
+  if (!e) {
+    h += `<h2>Pustaka untuk bagian ini belum tersedia</h2>
+      <p>Terima kasih sudah bercerita. Perasaanmu penting, walaupun kami belum punya bacaan khusus untuk masalah ini. Pilihanmu kami catat sebagai bahan menambah pustaka, tanpa isi ceritamu.</p>
+      <h3>Langkah kecil hari ini</h3><ul><li>Tarik napas pelan beberapa kali, lalu tulis satu hal yang paling membebanimu.</li><li>Ceritakan kepada satu orang yang kamu percaya.</li></ul>
+      <h3>Kapan perlu bantuan langsung</h3><p>Bila bebanmu terasa terlalu berat atau berlangsung lama, temui psikolog atau dokter di puskesmas atau rumah sakit. Bila kamu dalam bahaya, tekan tombol bantuan.</p>`;
+    $("isiJawaban").innerHTML = h; return;
+  }
+  if (e.status !== "terbit") h += `<div class="label-contoh">${esc(e.label || "CONTOH - belum ditinjau ustaz/psikolog")}</div>`;
+  if (S.tingkat === "sedang") h += `<div class="peringatan"><b>Kapan perlu bantuan langsung:</b> ${esc(e.rujukan)}</div>`;
+  h += `<p>${esc(e.pengakuan)}</p>`;
+  if (sudut.includes("psikologi") && e.psikologi) h += `<h3>Pandangan psikologi</h3>` + e.psikologi.isi.map(p => `<p>${esc(p)}</p>`).join("") + htmlSumber(e.psikologi.sumber);
+  if (sudut.includes("islam") && e.islam) h += `<h3>Pandangan Islam</h3>` + e.islam.isi.map(p => `<p>${esc(p)}</p>`).join("") + (e.islam.dalil || []).map(htmlDalil).join("") + htmlSumber(e.islam.sumber);
+  if (sudut.includes("sosbud") && e.sosbud) h += `<h3>Sosial budaya</h3>` + e.sosbud.isi.map(p => `<p>${esc(p)}</p>`).join("") + htmlSumber(e.sosbud.sumber);
+  h += `<h3>Langkah kecil hari ini</h3><ul>${e.langkah.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+  if (S.tingkat !== "sedang") h += `<h3>Kapan perlu bantuan langsung</h3><p>${esc(e.rujukan)}</p>`;
+  $("isiJawaban").innerHTML = h;
+  [...$("pilihNilai").children].forEach(b => b.classList.remove("aktif"));
+  document.querySelectorAll("[data-tanda]").forEach(b => b.classList.remove("aktif"));
+  $("terimaKasih").textContent = "";
+  $("sertakanCerita").checked = false; $("peringatanCerita").classList.add("tersembunyi");
+}
+function teksBagikan() {
+  const e = S.entri, sudut = sudutDipilih();
+  const garis = [];
+  garis.push(`*Ruang Teduh* — ${S.topik.nama} › ${S.subtopik}`);
+  if ($("sertakanCerita").checked && $("teksCerita").value.trim()) {
+    const c = $("teksCerita").value.trim();
+    garis.push("", "_Ceritaku:_", $("samarkanNama").checked ? samarkan(c) : c);
+  }
+  if (e) {
+    if (e.status !== "terbit") garis.push("", `(${e.label || "CONTOH - belum ditinjau"})`);
+    garis.push("", e.pengakuan);
+    if (sudut.includes("islam") && e.islam) (e.islam.dalil || []).forEach(d => garis.push("", `“${d.terjemahan}” (${d.rujukan}${d.derajat ? ", " + d.derajat : ""})`));
+    if (sudut.includes("psikologi") && e.psikologi) garis.push("", e.psikologi.isi[0]);
+    garis.push("", "Langkah kecil:", ...e.langkah.map(l => "• " + l));
+    garis.push("", e.rujukan);
+  } else {
+    garis.push("", "Pustaka untuk bagian ini belum tersedia. Bila bebanmu berat, temui psikolog atau dokter di puskesmas atau rumah sakit.");
+  }
+  garis.push("", "Darurat 112 · Krisis jiwa 119 ext 8", "Ruang Teduh: " + location.origin + location.pathname);
+  return garis.join("\n");
+}
+function bagikan() {
+  kirimRekap({ jenis: "bagikan", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri ? S.entri.id : "" });
+  window.open("https://wa.me/?text=" + encodeURIComponent(teksBagikan()), "_blank", "noopener");
+}
+function hapusTulisan() { $("teksCerita").value = ""; $("sertakanCerita").checked = false; }
+
+/* ================= MULAI ================= */
+function pasangAcara() {
+  $("btnMengerti").onclick = () => { isiPilihanMasuk(); tampil("layarMasuk"); };
+  $("pilihJalur").onclick = (ev) => {
+    const b = ev.target.closest("[data-jalur]"); if (!b) return;
+    S.jalur = b.dataset.jalur;
+    [...$("pilihJalur").children].forEach(x => x.classList.toggle("aktif", x === b));
+    $("blokKode").classList.toggle("tersembunyi", S.jalur !== "lembaga");
+    isiPilihanMasuk();
+  };
+  $("pilihUsia").onchange = periksaMasuk;
+  $("inputKode").oninput = periksaMasuk;
+  $("btnLanjutMasuk").onclick = lanjutMasuk;
+  $("btnKembaliMasuk").onclick = () => tampil("layarMasuk");
+  $("btnGantiJalur").onclick = () => { hapusTulisan(); tampil("layarMasuk"); };
+  $("pilihTopik").onclick = (ev) => { const b = ev.target.closest("[data-i]"); if (b) pilihTopik(+b.dataset.i); };
+  $("pilihSubtopik").onclick = (ev) => { const b = ev.target.closest("[data-j]"); if (b) pilihSubtopik(+b.dataset.j); };
+  ["sudutIslam", "sudutPsikologi", "sudutSosbud"].forEach(id => $(id).onchange = periksaCerita);
+  $("btnLihatJawaban").onclick = lihatJawaban;
+  $("btnLanjutSetelahBantuan").onclick = () => tampil("layarJawaban");
+  $("pilihNilai").onclick = (ev) => {
+    const b = ev.target.closest("[data-nilai]"); if (!b || !S.entri) return;
+    [...$("pilihNilai").children].forEach(x => x.classList.toggle("aktif", x === b));
+    if (!S.sudahNilai) { kirimRekap({ jenis: "nilai", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri.id, nilai: +b.dataset.nilai }); S.sudahNilai = true; }
+    $("terimaKasih").textContent = "Terima kasih, penilaianmu membantu memperbaiki pustaka.";
+  };
+  document.querySelectorAll("[data-tanda]").forEach(b => b.onclick = () => {
+    if (!S.entri || S.tandaTerkirim[b.dataset.tanda]) return;
+    b.classList.add("aktif"); S.tandaTerkirim[b.dataset.tanda] = true;
+    kirimRekap({ jenis: "tanda", topik: S.topik.nama, subtopik: S.subtopik, entri: S.entri.id, tanda: b.dataset.tanda });
+    $("terimaKasih").textContent = "Terima kasih, entri ini masuk antrean tinjauan.";
+  });
+  $("sertakanCerita").onchange = () => $("peringatanCerita").classList.toggle("tersembunyi", !$("sertakanCerita").checked);
+  $("btnBagikan").onclick = bagikan;
+  $("btnCeritaLagi").onclick = () => { isiTopik(); tampil("layarCerita"); };
+  $("btnSelesai").onclick = () => { hapusTulisan(); isiTopik(); tampil("layarMulai"); };
+  $("tombolBantuan").onclick = () => {
+    $("lapisBantuan").classList.add("buka");
+    kirimRekap({ jenis: "bantuan", pemicu: "tombol", topik: S.topik ? S.topik.nama : "", subtopik: S.subtopik || "" });
+  };
+  $("btnTutupBantuan").onclick = () => $("lapisBantuan").classList.remove("buka");
+  $("lapisBantuan").onclick = (ev) => { if (ev.target === $("lapisBantuan")) $("lapisBantuan").classList.remove("buka"); };
+  window.addEventListener("pagehide", hapusTulisan);
+}
+
+async function mulai() {
+  isiDaftarLayanan();
+  pasangAcara();
+  if (modeUji) $("modeUji").classList.remove("tersembunyi");
+  try {
+    const r = await fetch(PUSTAKA_URL, { cache: "no-cache" });
+    S.pustaka = await r.json();
+  } catch (e) {
+    $("layarMulai").insertAdjacentHTML("beforeend", `<div class="peringatan">Pustaka belum bisa dimuat. Periksa koneksi, lalu muat ulang halaman. Tombol bantuan tetap bisa dipakai.</div>`);
+    $("btnMengerti").disabled = true;
+  }
+}
+mulai();
+</script>
+</body>
+</html>
